@@ -16,6 +16,8 @@ def main() -> None:
         raise ValueError("entry must be at most 25 words")
     if "\n" in TEXT or "\r" in TEXT:
         raise ValueError("entry must be a single line")
+    if not TEXT.strip() or len(TEXT.split()) > 25 or len(TEXT) > 200:
+        raise ValueError("entry must be non-empty, one line, <=25 words, <=200 chars")
 
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(output_path)
